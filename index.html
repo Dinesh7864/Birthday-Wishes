@@ -25,12 +25,19 @@
 </head>
 <body>
     <div id="main">
+        <div id="intro-screen">
+            <form id="dob-form">
+                <h2>Enter Date of Birth</h2>
+                <input id="dob-input" type="date" required />
+                <button type="submit">Start Surprise</button>
+            </form>
+        </div>
         <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
         <audio autoplay="autoplay" height="100" width="100" id="myAudio">
             <source src="aud.mp3" type="audio/mp3" />
             <embed height="100" width="100" src="aud.mp3" />
         </audio>
-        <div id="wrap">
+        <div id="wrap" style="display:none;">
             <div id="text">
                 <div id="code">
                     <span class="say">My beautiful wife 💞</span><br>
@@ -171,44 +178,59 @@
             $("#code").show().typewriter();
         }));
 	    
-        var runAsync = eval(Jscex.compile("async", function () {
-            var selectedDate = prompt("Enter date of birth (YYYY-MM-DD):", "2006-01-01");
+        function startExperience(birthDate) {
+            var runAsync = eval(Jscex.compile("async", function () {
+                $await(seedAnimate());
+                $await(growAnimate());
+                $await(flowAnimate());
+                $await(moveAnimate());
+                textAnimate().start();
+
+                $("#message-box").addClass("timer-visible").fadeIn(700);
+
+                setTimeout(function () {
+                    $("#clock-box").addClass("timer-visible").fadeIn(700);
+                    timeElapse(birthDate);
+
+                    var tick = function () {
+                        timeElapse(birthDate);
+                        var delay = 1000 - (Date.now() % 1000);
+                        window.__birthdayTimerId = setTimeout(tick, delay);
+                    };
+
+                    if (window.__birthdayTimerId) {
+                        clearTimeout(window.__birthdayTimerId);
+                    }
+
+                    tick();
+                }, 800);
+
+                if (window.startButterflies) {
+                    window.startButterflies();
+                }
+            }));
+
+            runAsync().start();
+        }
+
+        var isStarted = false;
+        $("#dob-form").on("submit", function (event) {
+            event.preventDefault();
+            if (isStarted) return;
+
+            var selectedDate = $("#dob-input").val();
             var birthDate = new Date(selectedDate);
             if (isNaN(birthDate.getTime())) {
-                birthDate = new Date("2006-01-01");
+                alert("Please select a valid date.");
+                return;
             }
 
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
-            textAnimate().start();
-
-            $("#message-box").addClass("timer-visible").fadeIn(700);
-
-            setTimeout(function () {
-                $("#clock-box").addClass("timer-visible").fadeIn(700);
-                timeElapse(birthDate);
-
-                var tick = function () {
-                    timeElapse(birthDate);
-                    var delay = 1000 - (Date.now() % 1000);
-                    window.__birthdayTimerId = setTimeout(tick, delay);
-                };
-
-                if (window.__birthdayTimerId) {
-                    clearTimeout(window.__birthdayTimerId);
-                }
-
-                tick();
-            }, 800);
-
-            if (window.startButterflies) {
-                window.startButterflies();
-            }
-        }));
-
-        runAsync().start();
+            isStarted = true;
+            $("#intro-screen").fadeOut(300, function () {
+                $("#wrap").fadeIn(400);
+                startExperience(birthDate);
+            });
+        });
     })();
     </script>
 </body>
