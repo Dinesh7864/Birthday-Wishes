@@ -1,13 +1,19 @@
-body {
+html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
   background-image: url('../img2.png');
   background-size: cover;
+  background-position: center center;
   background-repeat: no-repeat;
   font-size: 14px;
   font-family: sans-serif;
   color: white;
-  overflow: auto;
+  overflow-x: hidden;
 }
 a {
   color: white;
@@ -15,13 +21,16 @@ a {
 }
 #main {
   width: 100%;
+  min-height: 100vh;
+  padding: 8px 0 16px;
+  box-sizing: border-box;
 }
 #wrap {
   position: relative;
-  margin: 0 auto;
-  width: 1100px;
-  height: 680px;
-  margin-top: 10px;
+  margin: 10px auto 0;
+  width: min(1100px, 100vw);
+  aspect-ratio: 1100 / 680;
+  height: auto;
 }
 #text {
   width: 272px;
@@ -51,15 +60,17 @@ a {
   text-decoration: none;
 }
 #clock {
-  margin-left: 48px;
+  margin-left: 24px;
+  display: inline-block;
 }
 #clock .digit {
   font-size: 64px;
 }
 #canvas {
   margin: 0 auto;
-  width: 1100px;
-  height: 680px;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 #error {
   margin: 0 auto;
@@ -77,10 +88,189 @@ a {
   margin-right: 150px;
 }
 
-#message-box{
+#message-box {
   position: absolute;
   margin-top:450px;
   font-size: 25px;
   font-family: monospace;
+  letter-spacing: 1px;
+  display: none;
+}
+#butterfly-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
 
+.butterfly {
+  position: absolute;
+  opacity: 0.8;
+  animation-name: flutter;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes flutter {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(60px, -40px, 0) rotate(8deg) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-35px, -85px, 0) rotate(-6deg) scale(0.95);
+  }
+  75% {
+    transform: translate3d(30px, -130px, 0) rotate(6deg) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-40px, -180px, 0) rotate(-8deg) scale(1);
+  }
+}
+
+
+.timer-visible {
+  animation: timerEntrance 1s ease-out both;
+}
+
+@keyframes timerEntrance {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+#intro-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#dob-form {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
+}
+
+#dob-form input,
+#dob-form button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+#dob-form button {
+  background: #ff4f8b;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  #wrap {
+    width: 100vw;
+    max-width: 1100px;
+    height: calc(100vw * 0.618);
+    max-height: 680px;
+    margin-top: 0;
+  }
+
+  #canvas {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-size: cover;
+    background-position: center top;
+  }
+  body {
+    font-size: 12px;
+  }
+
+  #wrap {
+    height: 72vh;
+    min-height: 430px;
+  }
+
+  #text {
+    left: 6vw;
+    top: 8vh;
+    width: 45vw;
+    height: auto;
+  }
+
+  #code {
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 30px;
+  }
+
+  #message-box {
+    margin-top: auto;
+    left: 6vw;
+    bottom: 96px;
+    font-size: 15px;
+    max-width: 88vw;
+  }
+
+  #clock-box {
+    left: 4vw;
+    top: auto;
+    bottom: 48px;
+    font-size: 18px;
+    width: 92vw;
+  }
+
+  #clock {
+    margin-left: 0;
+  }
+
+  #clock .digit {
+    font-size: 42px;
+  }
+
+  #dob-form {
+    width: 84vw;
+    min-width: unset;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  #code {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  #clock-box {
+    font-size: 14px;
+    bottom: 32px;
+  }
+
+  #clock .digit {
+    font-size: 34px;
+  }
+
+  #message-box {
+    bottom: 82px;
+    font-size: 13px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  #wrap {
+    width: 100vw;
+    aspect-ratio: 9 / 16;
+    min-height: 520px;
+  }
 }
