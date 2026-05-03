@@ -1,46 +1,26 @@
-// butterfly.js
+(function () {
+  function randomInRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
 
-let scene, camera, renderer, butterfly;
+  function createButterfly(layer) {
+    var butterfly = document.createElement('div');
+    butterfly.className = 'butterfly';
+    butterfly.textContent = '🦋';
+    butterfly.style.left = randomInRange(0, 100) + 'vw';
+    butterfly.style.top = randomInRange(20, 95) + 'vh';
+    butterfly.style.animationDuration = randomInRange(8, 14) + 's';
+    butterfly.style.animationDelay = randomInRange(0, 5) + 's';
+    butterfly.style.fontSize = randomInRange(20, 34) + 'px';
+    layer.appendChild(butterfly);
+  }
 
-function initButterfly() {
-  scene = new THREE.Scene();
+  window.startButterflies = function startButterflies() {
+    var layer = document.getElementById('butterfly-layer');
+    if (!layer || layer.children.length) return;
 
-  camera = new THREE.PerspectiveCamera(
-    75,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
-  );
-
-  renderer = new THREE.WebGLRenderer({ alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.domElement.style.position = "fixed";
-  renderer.domElement.style.top = "0";
-  renderer.domElement.style.left = "0";
-  renderer.domElement.style.pointerEvents = "none";
-
-  document.body.appendChild(renderer.domElement);
-
-  // Butterfly wings (simple shape)
-  const geometry = new THREE.PlaneGeometry(1, 1);
-  const material = new THREE.MeshBasicMaterial({
-    color: 0xff69b4,
-    side: THREE.DoubleSide
-  });
-
-  butterfly = new THREE.Mesh(geometry, material);
-  scene.add(butterfly);
-
-  camera.position.z = 3;
-
-  animate();
-}
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  butterfly.rotation.y += 0.05;
-  butterfly.position.y = Math.sin(Date.now() * 0.002);
-
-  renderer.render(scene, camera);
-}
+    for (var i = 0; i < 14; i++) {
+      createButterfly(layer);
+    }
+  };
+})();
