@@ -180,18 +180,21 @@
                 birthDate = new Date("2006-01-01");
             }
 
-            $("#clock-box").fadeIn(500);
-            $("#message-box").fadeIn(500);
-            timeElapse(birthDate);
-            setInterval(function() {
-                timeElapse(birthDate);
-            }, 1000);
-
             $await(seedAnimate());
             $await(growAnimate());
             $await(flowAnimate());
             $await(moveAnimate());
             textAnimate().start();
+
+            $("#message-box").addClass("timer-visible").fadeIn(700);
+
+            setTimeout(function () {
+                $("#clock-box").addClass("timer-visible").fadeIn(700);
+                timeElapse(birthDate);
+                setInterval(function () {
+                    timeElapse(birthDate);
+                }, 1000);
+            }, 800);
 
             if (window.startButterflies) {
                 window.startButterflies();

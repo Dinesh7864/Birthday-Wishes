@@ -51,7 +51,8 @@ a {
   text-decoration: none;
 }
 #clock {
-  margin-left: 48px;
+  margin-left: 24px;
+  display: inline-block;
 }
 #clock .digit {
   font-size: 64px;
@@ -77,12 +78,13 @@ a {
   margin-right: 150px;
 }
 
-#message-box{
+#message-box {
   position: absolute;
   margin-top:450px;
   font-size: 25px;
   font-family: monospace;
-  display:none;
+  letter-spacing: 1px;
+  display: none;
 }
 #butterfly-layer {
   position: fixed;
@@ -116,4 +118,14 @@ a {
   100% {
     transform: translate3d(-40px, -180px, 0) rotate(-8deg) scale(1);
   }
+}
+
+
+.timer-visible {
+  animation: timerEntrance 1s ease-out both;
+}
+
+@keyframes timerEntrance {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
