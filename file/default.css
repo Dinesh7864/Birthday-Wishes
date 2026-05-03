@@ -51,7 +51,8 @@ a {
   text-decoration: none;
 }
 #clock {
-  margin-left: 48px;
+  margin-left: 24px;
+  display: inline-block;
 }
 #clock .digit {
   font-size: 64px;
@@ -77,10 +78,54 @@ a {
   margin-right: 150px;
 }
 
-#message-box{
+#message-box {
   position: absolute;
   margin-top:450px;
   font-size: 25px;
   font-family: monospace;
+  letter-spacing: 1px;
+  display: none;
+}
+#butterfly-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
 
+.butterfly {
+  position: absolute;
+  opacity: 0.8;
+  animation-name: flutter;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes flutter {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(60px, -40px, 0) rotate(8deg) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-35px, -85px, 0) rotate(-6deg) scale(0.95);
+  }
+  75% {
+    transform: translate3d(30px, -130px, 0) rotate(6deg) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-40px, -180px, 0) rotate(-8deg) scale(1);
+  }
+}
+
+
+.timer-visible {
+  animation: timerEntrance 1s ease-out both;
+}
+
+@keyframes timerEntrance {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
