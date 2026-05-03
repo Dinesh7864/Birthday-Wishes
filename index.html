@@ -164,9 +164,7 @@
             tree.snapshot("p2", 500, 0, 610, 680);
 
             canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
             $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
         }));
 
         var textAnimate = eval(Jscex.compile("async", function () {
@@ -191,9 +189,18 @@
             setTimeout(function () {
                 $("#clock-box").addClass("timer-visible").fadeIn(700);
                 timeElapse(birthDate);
-                setInterval(function () {
+
+                var tick = function () {
                     timeElapse(birthDate);
-                }, 1000);
+                    var delay = 1000 - (Date.now() % 1000);
+                    window.__birthdayTimerId = setTimeout(tick, delay);
+                };
+
+                if (window.__birthdayTimerId) {
+                    clearTimeout(window.__birthdayTimerId);
+                }
+
+                tick();
             }, 800);
 
             if (window.startButterflies) {
