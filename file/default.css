@@ -78,13 +78,13 @@ a {
   margin-right: 150px;
 }
 
-#message-box{
+#message-box {
   position: absolute;
   margin-top:450px;
   font-size: 25px;
   font-family: monospace;
   letter-spacing: 1px;
-  display:none;
+  display: none;
 }
 #butterfly-layer {
   position: fixed;

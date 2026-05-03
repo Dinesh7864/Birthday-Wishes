@@ -188,10 +188,10 @@
 
             $("#message-box").addClass("timer-visible").fadeIn(700);
 
-            setTimeout(function() {
+            setTimeout(function () {
                 $("#clock-box").addClass("timer-visible").fadeIn(700);
                 timeElapse(birthDate);
-                setInterval(function() {
+                setInterval(function () {
                     timeElapse(birthDate);
                 }, 1000);
             }, 800);
