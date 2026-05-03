@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Access Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Floating ambient particles in background -->
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+      <span class="orb orb-4"></span>
+    </div>
+
+    <!-- PHASE 1: Hidden entry screen (neutral + mysterious) -->
+    <main id="entry-screen" class="entry-screen">
+      <section class="glass-panel">
+        <p class="label">Secure Gateway</p>
+        <h1>Enter your secure access link to continue</h1>
+        <p class="helper-text">
+          Paste one or more Cloudinary image URLs (comma separated).
+        </p>
+
+        <form id="secure-form" novalidate>
+          <label for="secure-urls" class="sr-only">Cloudinary image URLs</label>
+          <textarea
+            id="secure-urls"
+            name="secure-urls"
+            rows="4"
+            placeholder="https://res.cloudinary.com/your-cloud/image/upload/v123/photo1.jpg, https://res.cloudinary.com/your-cloud/image/upload/v123/photo2.jpg"
+            required
+          ></textarea>
+          <button id="submit-btn" type="submit">Validate & Enter</button>
+          <p id="input-error" class="input-error" role="alert"></p>
+        </form>
+
+        <div id="loader" class="loader hidden" aria-live="polite">
+          <div class="spinner"></div>
+          <p>Validating secure links...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- PHASE 3: Birthday reveal (hidden until valid URL input) -->
+    <div id="reveal-site" class="reveal-site hidden">
+      <header class="hero section fade-up">
+        <!-- CUSTOMIZE: Replace friend name in script.js (FRIEND_NAME constant) -->
+        <h1 id="hero-title">Happy Birthday [Friend Name]</h1>
+        <p>
+          Some bonds make every moment brighter. Today is all about celebrating
+          your light, your laughter, and your beautiful journey.
+        </p>
+      </header>
+
+      <section class="section gallery-section fade-up">
+        <h2>Memory Gallery</h2>
+        <p class="section-subtitle">
+          Moments captured, memories forever.
+        </p>
+        <!-- Gallery is rendered dynamically from submitted Cloudinary URLs -->
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <section class="section timeline-section fade-up">
+        <h2>Friendship Timeline</h2>
+        <div class="timeline" id="timeline">
+          <!-- Timeline content is defined in script.js timelineData array -->
+        </div>
+      </section>
+
+      <section class="section music-section fade-up">
+        <h2>Music for the Moment</h2>
+        <p class="section-subtitle">
+          Press play and let the emotions flow.
+        </p>
+        <!-- CUSTOMIZE: Replace audio src in script.js MUSIC_URL constant -->
+        <div class="music-card">
+          <button id="music-toggle" class="music-toggle" type="button">
+            ▶ Play Music
+          </button>
+          <audio id="bg-music" preload="metadata"></audio>
+        </div>
+      </section>
+
+      <section class="section surprise-section fade-up">
+        <h2>Final Reveal</h2>
+        <button id="surprise-btn" class="surprise-btn" type="button">
+          Click for Surprise
+        </button>
+        <p id="surprise-message" class="surprise-message hidden">
+          You are deeply loved, endlessly appreciated, and deserving of every
+          beautiful thing life can offer. Happy Birthday! 🎂✨
+        </p>
+        <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+      </section>
+
+      <section class="section decorative-section fade-up">
+        <h2>Decorative 3D Layer</h2>
+        <p>
+          Paste your Spline / Three.js embed code here.
+        </p>
+        <div class="embed-placeholder">
+          <!--
+            CUSTOMIZE:
+            Paste your Spline / Three.js embed code in this container.
+            Example:
+            <iframe src="https://my.spline.design/...." frameborder="0"></iframe>
+          -->
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
